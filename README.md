@@ -48,48 +48,46 @@ This application provides 👇
 
 ## 📂 Project Structure
 
-📁 UserLoginApplications
+UserLoginApplications/
 │
-├── 📁 src/main/java
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/kodewala/user/
+│   │   │       ├── controller/
+│   │   │       │   ├── LoginController.java
+│   │   │       │   ├── PasswordController.java
+│   │   │       │   └── RegistrationController.java
+│   │   │       │
+│   │   │       ├── generator/
+│   │   │       │   └── UserCredentialGenerator.java
+│   │   │       │
+│   │   │       ├── model/
+│   │   │       │   ├── PasswordResetToken.java
+│   │   │       │   └── User.java
+│   │   │       │
+│   │   │       ├── repository/
+│   │   │       │   ├── PasswordResetRepository.java
+│   │   │       │   └── UserRepository.java
+│   │   │       │
+│   │   │       └── service/
+│   │   │           ├── PasswordService.java
+│   │   │           └── UserService.java
+│   │   │
+│   │   ├── resources/
+│   │   │   └── application.properties
+│   │   │
+│   │   └── webapp/
+│   │       └── WEB-INF/
+│   │           └── views/
+│   │               ├── register.jsp
+│   │               ├── registration-success.jsp
+│   │               ├── forgot-password.jsp
+│   │               ├── reset-password.jsp
+│   │               └── home.jsp
 │   │
-│   └── 📦 com.kodewala.user
-│       │
-│       ├── 📁 controller
-│       │   ├── LoginController.java
-│       │   ├── PasswordController.java
-│       │   └── RegistrationController.java
-│       │
-│       ├── 📁 generator
-│       │   └── UserCredentialGenerator.java
-│       │
-│       ├── 📁 model
-│       │   ├── PasswordResetToken.java
-│       │   └── User.java
-│       │
-│       ├── 📁 repository
-│       │   ├── PasswordResetRepository.java
-│       │   └── UserRepository.java
-│       │
-│       └── 📁 service
-│           ├── PasswordService.java
-│           └── UserService.java
-│
-├── 📁 src/main/resources
-│   └── ⚙️ application.properties
-│
-├── 📁 src/main/webapp
-│   └── 📁 WEB-INF
-│       └── 📁 views
-│           ├── register.jsp
-│           ├── registration-success.jsp
-│           ├── forgot-password.jsp
-│           ├── reset-password.jsp
-│           └── home.jsp
-│
-├── 📄 pom.xml
-└── 📄 README.md
-```
-
+├── pom.xml
+└── README.md
 ---
 
 ## 🧩 Package & Class Explanation
