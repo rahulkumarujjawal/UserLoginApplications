@@ -1,321 +1,372 @@
-# UserLoginApplications
+# 🚀 UserLoginApplications
 
-# 🚀 UserLoginApplications – User Registration & Password Reset
+# 👤 User Registration & 🔐 Password Reset Application
+
 ## 📌 Project Overview
 
-**UserLoginApplications** is a Java-based web application developed using Spring MVC. It provides user registration, automatic User ID and password generation, and password reset functionality.
+**UserLoginApplications** is a Java-based web application developed using **Spring MVC**.
 
-The application follows a layered architecture to separate Controller, Service, Repository, Model, and Generator responsibilities.
+This application provides 👇
 
-### 🎯 Project Objectives
+- 📝 User Registration
+- 🆔 Automatic User ID Generation
+- 🔑 Automatic Password Generation
+- 🔐 Secure Password Storage
+- ♻️ Forgot Password & Password Reset Functionality
 
-- Develop a service/application for user registration.
-- Automatically generate a unique User ID and password.
-- Implement secure password storage.
-- Develop forgot password and password reset functionality.
-- Manage user credentials using database operations.
+🏗️ The application follows a **Layered Architecture** to separate Controller, Service, Repository, Model, and Generator responsibilities.
+
+---
+
+## 🎯 Project Objectives
+
+- 👤 Develop a service/application for user registration.
+- 🆔 Automatically generate a unique User ID.
+- 🔑 Generate an initial password for registered users.
+- 🔐 Implement secure password storage.
+- ♻️ Develop forgot password and password reset functionality.
+- 🗄️ Manage user credentials using database operations.
 
 ---
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
+| 🧰 Technology | 🎯 Purpose |
 |---|---|
-| Java | Backend programming |
-| Spring MVC | Web application framework |
-| Spring Core | Dependency Injection |
-| Maven | Project and dependency management |
-| JSP | Frontend development |
-| MySQL | Database management |
-| JDBC / Spring Data Integration | Database operations |
-| Log4j2 | Application logging |
-| Apache Tomcat 10.1 | Application server |
-| PasswordEncoder | Password encoding |
+| ☕ Java | Backend Programming |
+| 🌱 Spring MVC | Web Application Framework |
+| 💉 Spring Core | Dependency Injection |
+| 📦 Maven | Project & Dependency Management |
+| 🎨 JSP | Frontend Development |
+| 🐬 MySQL | Database Management |
+| 🔌 JDBC / Spring Data Integration | Database Operations |
+| 📋 Log4j2 | Application Logging |
+| 🐱 Apache Tomcat 10.1 | Application Server |
+| 🔒 PasswordEncoder | Password Encoding |
 
 ---
 
 ## 📂 Project Structure
 
-UserLoginApplications
+📁 UserLoginApplications
 │
-├── src/main/java
+├── 📁 src/main/java
 │   │
-│   └── com.kodewala.user
+│   └── 📦 com.kodewala.user
 │       │
-│       ├── controller
+│       ├── 📁 controller
 │       │   ├── LoginController.java
 │       │   ├── PasswordController.java
 │       │   └── RegistrationController.java
 │       │
-│       ├── generator
+│       ├── 📁 generator
 │       │   └── UserCredentialGenerator.java
 │       │
-│       ├── model
+│       ├── 📁 model
 │       │   ├── PasswordResetToken.java
 │       │   └── User.java
 │       │
-│       ├── repository
+│       ├── 📁 repository
 │       │   ├── PasswordResetRepository.java
 │       │   └── UserRepository.java
 │       │
-│       └── service
+│       └── 📁 service
 │           ├── PasswordService.java
 │           └── UserService.java
 │
-├── src/main/resources
-│   └── application.properties
+├── 📁 src/main/resources
+│   └── ⚙️ application.properties
 │
-├── src/main/webapp
-│   └── WEB-INF
-│       └── views
+├── 📁 src/main/webapp
+│   └── 📁 WEB-INF
+│       └── 📁 views
 │           ├── register.jsp
 │           ├── registration-success.jsp
 │           ├── forgot-password.jsp
 │           ├── reset-password.jsp
 │           └── home.jsp
 │
-├── pom.xml
-└── README.md
+├── 📄 pom.xml
+└── 📄 README.md
+```
+
+---
 
 ## 🧩 Package & Class Explanation
 
-### 1️⃣ Controller Layer
-**Package:** com.kodewala.user.controller`
+### 1️⃣ 🎮 Controller Layer
 
-The Controller layer handles incoming HTTP requests and connects the frontend with the service layer.
+📦 **Package:** `com.kodewala.user.controller`
 
-- **LoginController.java**
-  - Handles user login requests.
-  - Manages login-related operations.
-  - Processes successful login and logout workflows.
+🎯 The Controller layer handles incoming HTTP requests and connects the frontend with the Service layer.
 
-- **RegistrationController.java**
-  - Handles new user registration.
-  - Accepts registration details from the frontend.
-  - Calls UserService to register users.
-  - Returns registration success response.
+🔹 **LoginController.java**
+- 🔑 Handles user login requests.
+- 👤 Manages login-related operations.
+- 🚪 Processes successful login and logout workflows.
 
-- **PasswordController.java**
-  - Handles forgot password requests.
-  - Manages password reset requests.
-  - Connects the frontend with PasswordService.
+🔹 **RegistrationController.java**
+- 📝 Handles new user registration.
+- 📥 Accepts registration details from the frontend.
+- 🔄 Calls UserService to register users.
+- ✅ Returns registration success response.
 
-### 2️⃣ Generator Layer
-**Package:** `com.kodewala.user.generator`
+🔹 **PasswordController.java**
+- 🔐 Handles forgot password requests.
+- ♻️ Manages password reset requests.
+- 🔗 Connects the frontend with PasswordService.
 
-**UserCredentialGenerator.java**
+### 2️⃣ ⚙️ Generator Layer
 
-Responsible for generating user credentials.
+📦 **Package:** `com.kodewala.user.generator`
 
-- Generates a unique User ID.
-- Generates an initial password.
-- Provides generated credentials to the service layer.
+🔹 **UserCredentialGenerator.java**
 
-### 3️⃣ Model Layer
-**Package:** com.kodewala.user.model
+🎯 Responsible for generating user credentials.
 
-Contains Java model classes that represent application data.
+- 🆔 Generates a unique User ID.
+- 🔑 Generates an initial password.
+- 📤 Provides generated credentials to the Service layer.
 
-- **User.java**
-  - Stores user information.
-  - Contains User ID, email, and encoded password fields.
+### 3️⃣ 📋 Model Layer
 
-- **PasswordResetToken.java**
-  - Represents password reset token information.
-  - Maintains token details and associated user information.
-  - Supports password reset validation.
+📦 **Package:** `com.kodewala.user.model`
 
-### 4️⃣ Repository Layer
-**Package:** com.kodewala.user.repository
+🎯 Contains Java model classes that represent application data.
 
-Responsible for database communication and data access operations.
+🔹 **User.java**
+- 👤 Stores user information.
+- 🆔 Contains User ID.
+- 📧 Maintains email information.
+- 🔐 Stores encoded password.
 
-- **UserRepository.java**
-  - Interface for user-related database operations.
-  - Supports saving and retrieving user details.
-  - Checks whether an email or User ID already exists.
+🔹 **PasswordResetToken.java**
+- 🎟️ Represents password reset token information.
+- 👤 Maintains associated user information.
+- ⏳ Supports reset token validity.
+- 🔍 Helps validate password reset requests.
 
-- **PasswordResetRepository.java**
-  - Interface for password reset token operations.
-  - Saves and retrieves reset token information.
-  - Supports token validation and management.
+### 4️⃣ 🗄️ Repository Layer
 
-### 5️⃣ Service Layer
-**Package:** com.kodewala.user.service
+📦 **Package:** `com.kodewala.user.repository`
 
-Contains the business logic of the application.
+🎯 Responsible for database communication and data access operations.
 
-- **UserService.java**
-  - Handles user registration business logic.
-  - Validates existing user information.
-  - Uses UserCredentialGenerator to generate credentials.
-  - Encodes passwords before saving user details.
+🔹 **UserRepository.java**
+- 📥 Supports saving user details.
+- 🔍 Retrieves user information.
+- 📧 Checks whether an email already exists.
+- 🆔 Supports User ID lookup.
 
-- **PasswordService.java**
-  - Handles password reset business logic.
-  - Generates and validates reset tokens.
-  - Generates or processes new passwords.
-  - Updates encoded passwords in the database.
+🔹 **PasswordResetRepository.java**
+- 🎟️ Saves password reset token information.
+- 🔍 Retrieves reset token details.
+- ✅ Supports token validation and management.
+
+### 5️⃣ 🧠 Service Layer
+
+📦 **Package:** `com.kodewala.user.service`
+
+🎯 Contains the business logic of the application.
+
+🔹 **UserService.java**
+- 📝 Handles user registration business logic.
+- 🔍 Validates existing user information.
+- ⚙️ Uses UserCredentialGenerator to generate credentials.
+- 🔐 Encodes passwords before saving user details.
+- 💾 Saves user information through UserRepository.
+
+🔹 **PasswordService.java**
+- 🔐 Handles password reset business logic.
+- 🎟️ Generates and validates reset tokens.
+- 🔑 Generates or processes new passwords.
+- 🔄 Updates encoded passwords in the database.
 
 ---
 
 ## ⚙️ Application Configuration
 
-**File:** src/main/resources/application.properties
+📄 **File:** `src/main/resources/application.properties`
 
-This file is used to configure application-related properties such as database connection, server settings, and logging.
-
-Example configuration:
+🎯 This file is used to configure application-related properties such as database connection, server settings, and logging.
 
 properties
-# Application Name
+# 🚀 Application Name
 spring.application.name=UserLoginApplications
 
-# Database Configuration
+# 🐬 Database Configuration
 spring.datasource.url=jdbc:mysql://localhost:3306/user_login_db
 spring.datasource.username=root
 spring.datasource.password=YOUR_PASSWORD
 
-# MySQL Driver
+# 🔌 MySQL Driver
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 
-# Logging Configuration
+# 📋 Logging Configuration
 logging.level.root=INFO
 logging.level.com.kodewala.user=DEBUG
 
-**Note:** Update database credentials according to your local MySQL configuration. Never upload actual database passwords to GitHub.
+
+⚠️ **Note:** Update database credentials according to your local MySQL configuration. Never upload actual database passwords to GitHub.
 
 ---
 
 ## 🔄 Application Workflow
-### 📝 User Registration Flow
 
-       User
-        |
-        v
- Registration Page
-        |
-        v
- RegistrationController
-        |
-        v
-    UserService
-        |
-        v
-UserCredentialGenerator
-        |
-        v
- Generate User ID & Password
-        |
-        v
- PasswordEncoder
-        |
-        v
-   UserRepository
-        |
-        v
-     MySQL DB
-        |
-        v
- Registration Success
+### 📝 1. User Registration Workflow
 
-### 🔐 Password Reset Flow
+             👤 User
+                |
+                ▼
+         📝 Registration Page
+                |
+                ▼
+       🎮 RegistrationController
+                |
+                ▼
+           🧠 UserService
+                |
+                ▼
+      ⚙️ UserCredentialGenerator
+                |
+                ▼
+      🆔 Generate User ID
+      🔑 Generate Password
+                |
+                ▼
+          🔐 PasswordEncoder
+                |
+                ▼
+          🗄️ UserRepository
+                |
+                ▼
+             🐬 MySQL DB
+                |
+                ▼
+       ✅ Registration Success
+```
 
-       User
-        |
-        v
-   Forgot Password
-        |
-        v
- PasswordController
-        |
-        v
-  PasswordService
-        |
-        v
- Generate Reset Token
-        |
-        v
-PasswordResetRepository
-        |
-        v
- Validate Reset Token
-        |
-        v
- Generate / Set New Password
-        |
-        v
-   PasswordEncoder
-        |
-        v
-    UserRepository
-        |
-        v
-  Update Password
-        |
-        v
-  Password Reset Success
+### 🔐 2. Password Reset Workflow
+
+```text
+              👤 User
+                 |
+                 ▼
+         🔑 Forgot Password
+                 |
+                 ▼
+        🎮 PasswordController
+                 |
+                 ▼
+          🧠 PasswordService
+                 |
+                 ▼
+         🎟️ Generate Reset Token
+                 |
+                 ▼
+       🗄️ PasswordResetRepository
+                 |
+                 ▼
+         🔍 Validate Reset Token
+                 |
+                 ▼
+        🔑 Generate / Set New Password
+                 |
+                 ▼
+           🔐 PasswordEncoder
+                 |
+                 ▼
+            🗄️ UserRepository
+                 |
+                 ▼
+          🔄 Update Password
+                 |
+                 ▼
+       ✅ Password Reset Success
+```
+
+---
 
 ## 🔑 Key Features
 
-- ✅ Automatic User ID generation.
-- ✅ Automatic password generation.
-- ✅ User registration and validation.
-- ✅ Password encoding before database storage.
-- ✅ Forgot password functionality.
-- ✅ Password reset token management.
-- ✅ Database integration.
-- ✅ Layered architecture.
-- ✅ Application logging using Log4j2.
+- 🆔 Automatic User ID Generation.
+- 🔑 Automatic Password Generation.
+- 📝 User Registration and Validation.
+- 🔐 Password Encoding Before Database Storage.
+- 🔄 Forgot Password Functionality.
+- 🎟️ Password Reset Token Management.
+- 🗄️ Database Integration.
+- 🏗️ Layered Architecture.
+- 📋 Application Logging Using Log4j2.
 
 ---
 
 ## ▶️ How to Run the Project
 
-**Step 1:** Clone the repository.
+### 1️⃣ 📥 Clone the Repository
 
 git clone YOUR_GITHUB_REPOSITORY_URL
 
-**Step 2:** Open the project in Eclipse or Spring Tool Suite.
 
-**Step 3:** Configure MySQL database and update `application.properties`.
+### 2️⃣ 💻 Open the Project
 
-**Step 4:** Create the required database and tables.
+Open the project in **Eclipse IDE** or **Spring Tool Suite**.
 
-**Step 5:** Build the Maven project.
+### 3️⃣ 🐬 Configure MySQL
 
+Configure your MySQL database and update `application.properties`.
+
+### 4️⃣ 🗄️ Create Database
+
+Create the required database and tables.
+
+### 5️⃣ 📦 Build Maven Project
 mvn clean install
 
-**Step 6:** Configure Apache Tomcat Server.
 
-**Step 7:** Run the application on the server.
+### 6️⃣ 🐱 Configure Apache Tomcat
 
-**Step 8:** Open the application in your browser.
+Configure Apache Tomcat Server in Eclipse.
 
+### 7️⃣ 🚀 Run the Application
+
+Run the project on the Tomcat Server.
+
+### 8️⃣ 🌐 Open in Browser
 http://localhost:8080/UserLoginApplications/register
 
 ## 📚 Learning Outcomes
 
 Through this project, I gained practical experience in:
 
-- Java backend development.
-- Spring MVC architecture.
-- Dependency Injection.
-- Layered application development.
-- MySQL database integration.
-- User credential generation.
-- Password encoding and reset workflows.
-- Maven project management.
-- Application logging.
+- ☕ Java Backend Development.
+- 🌱 Spring MVC Architecture.
+- 💉 Dependency Injection.
+- 🏗️ Layered Application Development.
+- 🐬 MySQL Database Integration.
+- 🆔 User Credential Generation.
+- 🔐 Password Encoding and Reset Workflows.
+- 📦 Maven Project Management.
+- 📋 Application Logging.
+- 🔄 Real-Time Backend Application Workflow.
 
 ---
-## 👨‍💻Author
+
+## 👨‍💻 Author
 
 **Rahul Ujjawal**
 
-Java Backend Developer | Spring MVC | Java | MySQL
+💼 Java Backend Developer  
+☕ Java | 🌱 Spring MVC | 🐬 MySQL | 📦 Maven
 
+---
+
+## ⭐ Support
 
 ⭐ If you find this project useful, feel free to explore the repository and share your feedback!
 
-#Java #SpringMVC #SpringFramework #MySQL #JavaBackendDevelopment #UserRegistration #PasswordReset #Maven
+---
+
+### 🏷️ Tags
+
+#Java #SpringMVC #SpringFramework #MySQL #JavaBackendDevelopment #UserRegistration #PasswordReset #Maven #JSP #Log4j2 #JavaProjects #BackendDevelopment
